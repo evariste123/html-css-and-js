@@ -1,39 +1,40 @@
  .conteiner{
     background: blue;
     border: 2px solid orange;
-    border-radius: 10px;
+    border-radius: 5px;
  }
  .conteiner:hover{
     background: transparent;
-    box-shadow: 4px 4px 4px 0 4px green;
+    box-shadow: 2px 2px 2px 0 2px green;
     transition: 0.3s;
  }
 body{
     margin: 0;
     font-family: Arial, sans-serif;
-   background-color: rgb(4, 54, 54);
+   background-color: rgb(232, 236, 236);
  }
         .navbar{
             display: flex;
             justify-content: space-between;
             background-color: black;
-            padding: 10px;
-            border-radius: 10px;
-            margin: 2px ;
+            border-radius: 5px;
+            margin:  50px ;
+            position: fixed;
+              margin-right: 30px;
         }
         .menu {
             display: flex;
-            gap: 24px;
+            gap: 100px;
             justify-content: space-around;
         }
         .menu a{
             color: white;
             text-decoration: none;
-            margin: 10px;
-            padding-right: 18px;
+           margin: 10px;
             transition: background 0.3s;
             align-items: center;
             cursor: pointer;
+          
         }
         .menu a:hover{
             background-color: rgb(238, 42, 7);
@@ -42,45 +43,42 @@ body{
 
         .search-box{
             display: flex;
+            align-items: center;
         }
         .search-box iniput{
-            padding: 2px;
-            margin: 20px;
+            margin-top: 20px;
             border: 2px solid;
-            border-radius: 4px 0 0 4px;
+            border-radius: 1px;
         }
         .search-box button{
-            padding: 6px;
-            border: none;
             background-color:blue;
-            border-radius: 0 4px 0;
+            border-radius: 2px;
             cursor:pointer;
+            margin-top: 6px;
         }
         .search-box button:hover{
 background-color: rgb(236, 9, 199);
         }
 .logo{
-    top:0px;
-left:0px;
+    top:5px;
+margin: 10px;
 }
 .logo span{
-    color: green;
-font-size: 32px;
-font-weight: 800;
+    color:rgb(65, 240, 12);
+font-size: 10px;
 }
 .logo:hover{
+    background-color: rgb(10, 6, 235);
     transition: 0.3s;
-    background-color: gold;
-    box-shadow: 4px 4px 0 4px blue;
-    border-radius: 5px;
+    font-size: 10px;
 }
 .hero{
   
     text-align: center;
     background:transparent;
-    background-color: rgb(72, 73, 57);
+   background-color: (rgb(53, 49, 49),rgb(111, 111, 122),rgb(75, 82, 75),rgb(63, 62, 61),rgb(99, 88, 88),rgb(95, 88, 95),rgb(161, 123, 129),rgb(94, 94, 173),rgb(63, 67, 68),rgb(63, 75, 75));
     background-position: center; 
-    height: 100vh;
+    height: 75vh;
     display: flex;
     width: 100%;
     border-radius: 20px;
@@ -90,13 +88,14 @@ font-weight: 800;
     width: 50%;
      border-radius: 50%;
      object-fit: fill;
-     background-color: rgb(54, 51, 30);
+     background-color: rgb(253, 253, 231);
 }
 .image:hover{
     transition: 0.3s;
     background: transparent;
     box-shadow: 20px 20px 20px 0 blue;
     border-radius: 20px;
+    opacity: 1;
 }
 .image img{
     width: 120px;
@@ -106,9 +105,9 @@ font-weight: 800;
 
 .herop button{
     justify-content: center;
-   
-    background-color: green;
-    color: blue;
+   border-radius: 10px;
+    background-color: rgb(241, 5, 241);
+    color: rgb(10, 10, 243);
     text-align: center;
     font-size: 24px;
     margin-left: 100px;
@@ -118,9 +117,8 @@ font-weight: 800;
  
 }
 button:hover{
-    background: transparent;
     transition: 0.3s;
-    box-shadow: 4px  4px 0 4px gold;
+    box-shadow: 4px  4px 0 4px rgb(8, 235, 27);
     font-size: 20px;
     border-radius: 10px;
    
@@ -133,7 +131,7 @@ p{
  color:black;
 }
 #about.class{
-    background: rgb(51, 37, 28);
+    background: rgb(241, 239, 237);
     align-items: center;
     justify-content:space-evenly;
     height: 20vh;
@@ -143,7 +141,7 @@ p{
  width: 97vw;
  margin-top: 40px;
  padding: 16px;
- background-color: rgb(141, 102, 102);
+ background-color: rgb(230, 213, 213);
  justify-content: flex-end;
  border-radius: 20px;
 }
@@ -152,33 +150,13 @@ p{
      border-radius: 30%;
      object-fit: fill;
       height: 90vh;
-}
-#service{
-    background-color: rgb(31, 41, 41);
- justify-items: center;
-    justify-content: flex-end;
-    color:rgb(178, 157, 182);
-    position: absolute;
-    border-radius: 20px;
-    background-image: url('./image/e.jpeg');
-}
-#service:hover{
-transition: 0.3s;
-background: transparent;
-background-color: rgb(27, 3, 20);
+
 }
 .servicecard{
     position: relative;
     margin-bottom:100%;;
-    background-color: rgb(77, 46, 4);
-    box-shadow: 0 0 20px 20px rgb(2, 163, 64);
-    border-radius: 20px 0 20px 0;
-}
-.servicecard:hover{
-    transition: 0.3s;
-    background-color: rgb(71, 6, 71);
-   border-radius: 20px;
-    color: white;
+    background-color: rgb(235, 232, 228);
+    border-radius: 10px;
 }
 .service{
     width: 100%;
@@ -196,57 +174,20 @@ background-color: rgb(27, 3, 20);
   padding: 20px;
   flex: 1 1 30%;
   border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+  box-shadow: 0 0 10px rgba(247, 247, 247, 0.1);
 
-.service-box h3 {
-  color: #007bff;
-  margin-bottom: 10px;
-}
-
-.service-box p {
-  font-size: 14px;
-  color: #333;
-}
-.project1{
-    margin-top: 350px;
-    width: 100%;
-    height: 60vh;
-    position: relative;
-}
-img{
-    top: 50px;
-    float: right;
-    position: relative;
-    margin-bottom: 50px;
-    object-fit: fill;
-    border-radius: 50%;
-}
-img:hover{
-    transition-duration: 0.03s;
-    position: relative;
-    box-shadow:50px 50px 50px 50px orange;
-    cursor: pointer;
-    border-radius: 20px;
 }
 .project {
     text-align: center;
     margin-bottom: 30%;
 }
-#project{
-    margin-bottom:0px;
-    background-color: rgb(185, 185, 207);
-    align-items: center;
-    border-radius: 20px;
-    color: rgb(243, 104, 11);
-}
-
 #project.project2{
     margin-top: 0px;
     width: 100%;
-    height: 60vh;
+    height: 20vh;
     position: relative;
-    background-color: rgb(97, 77, 54);
+    background-color: rgb(253, 251, 251);
+    border-radius: 5px;
 }
 img{
     top: 50px;
@@ -255,26 +196,11 @@ img{
     margin-bottom: 50px;
     object-fit: fill;
     border-radius: 50%;
-}
-img:hover{
-    transition-duration: 0.03s;
-    position: relative;
-    box-shadow:50px 50px 50px 50px orange;
-    cursor: pointer;
-    border-radius: 20px;
 }
 .project {
     text-align: center;
     margin-bottom: 30%;
 }
-
-#project.project3{
-    margin-top: 30px;
-    width: 100%;
-    height: 60vh;
-    position: relative;
-    background-color: rgb(66, 53, 78);
-}
 img{
     top: 50px;
     float: right;
@@ -282,25 +208,11 @@ img{
     margin-bottom: 50px;
     object-fit: fill;
     border-radius: 50%;
-}
-img:hover{
-    transition-duration: 0.03s;
-    position: relative;
-    box-shadow:50px 50px 50px 50px orange;
-    cursor: pointer;
-    border-radius: 20px;
 }
 .project {
     text-align: center;
     margin-bottom: 30%;
-}
-
-#project.project4{
-    margin-top: 0px;
-    width: 100%;
-    height: 60vh;
-    position: relative;
-    background-color: rgb(49, 34, 61);
+    border-radius: 5px;
 }
 img{
     top: 50px;
@@ -309,13 +221,6 @@ img{
     margin-bottom: 50px;
     object-fit: fill;
     border-radius: 50%;
-}
-img:hover{
-    transition-duration: 0.03s;
-    position: relative;
-    box-shadow:50px 50px 50px 50px orange;
-    cursor: pointer;
-    border-radius: 20px;
 }
 .project {
     text-align: center;
@@ -330,7 +235,7 @@ body {
   font-family: 'Arial', sans-serif;
   line-height: 1.6;
   background: #f4f4f4;
-  color: #333;
+  color: #292727;
 }
 section {
   padding: 40px 20px;
@@ -342,36 +247,23 @@ section {
   background: #fff;
   padding: 20px;
   margin-bottom: 20px;
-  border-left: 5px solid #007bff;
+  border-left: 5px solid #dbe6e6;
 }
 #contact.contact{
     text-align: center;
     justify-content: space-between;
     height: 60vh;
-    background-color: rgb(16, 192, 192);
+    background-color: rgb(80, 82, 82);
     align-items: center;
     border-radius: 20px;
     color: rgb(4, 46, 102);
 }
-#contact.contact:hover{
-    transition: 0.3s;
-    color: rgb(223, 223, 238);
-    background-color: rgb(58, 34, 34);
-    border-radius: 20px;
-    box-shadow: 4px 0 4px 0 rgb(46, 25, 73);
-}
 footer{
-    position: relative;
+    position:fixed ;
     bottom: 0;
     width: 100%;
-    height: 30vh;
+    height: 13vh;
     color: white;
     background-color: rgb(148, 223, 148);
-    border-radius: 20px;
-}
-footer:hover{
-    transition: 0.3s;
-    background-color:rgb(75, 112, 112);
-    color: rgb(221, 132, 221);
     border-radius: 20px;
 }
