@@ -1,166 +1,2044 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Day4-learning</title>
-    <link rel="stylesheet" href="./style.css">
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evariste | Full-Stack Developer Portfolio with AI Chatbot</title>
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        /* ===================== RESET & VARIABLES ===================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-light: #888888;
+            --accent-primary: #007bff;
+            --accent-secondary: #0056b3;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --chat-bg: #f0f2f5;
+            --message-bot: #e9ecef;
+            --message-user: #007bff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --cookie-bg: #ffffff;
+            --cookie-text: #333333;
+            --cookie-border: #e0e0e0;
+        }
+
+        .dark {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-card: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-light: #888888;
+            --accent-primary: #4d9fff;
+            --accent-secondary: #7ab8ff;
+            --border-color: #404040;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
+            --chat-bg: #2d2d2d;
+            --message-bot: #404040;
+            --message-user: #4d9fff;
+            --cookie-bg: #2d2d2d;
+            --cookie-text: #ffffff;
+            --cookie-border: #404040;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===================== PDF STYLES - FOR PRINT/DOWNLOAD ===================== */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .navbar, .chat-section, .download-template-btn, .cookie-popup, 
+            .controls, #languageSwitcher, #themeToggle,
+            .send-button, .chat-input, .social-links a, .contact button,
+            .hero-text button, .blog-card a {
+                display: none !important;
+            }
+            
+            .hero, .about, .experience, .service, .project, .blog, .contact, .footer {
+                page-break-inside: avoid;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 2rem !important;
+            }
+            
+            .hero-image img, .about-image img {
+                filter: grayscale(100%);
+                max-width: 200px !important;
+            }
+            
+            * {
+                color: black !important;
+                background: white !important;
+                text-shadow: none !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* ===================== BLOCK NAVBAR ===================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--bg-secondary);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.5s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Block-style menu container */
+        .menu-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .menu a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .menu a:hover::after {
+            display: none;
+        }
+
+        /* Block-style navigation button */
+        .nav-block-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-block-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-block-btn span {
+            font-size: 1.2rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        #languageSwitcher {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        #languageSwitcher:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        #themeToggle {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            background: var(--gradient);
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        #themeToggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===================== DOWNLOAD TEMPLATE BUTTON ===================== */
+        .download-template-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .download-template-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+        }
+
+        .download-template-btn i {
+            font-size: 1.5rem;
+        }
+
+        /* ===================== COOKIE CONSENT POPUP ===================== */
+        .cookie-popup {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            max-width: 400px;
+            background: var(--cookie-bg);
+            color: var(--cookie-text);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            border: 2px solid var(--accent-primary);
+            animation: slideInUp 0.5s ease;
+        }
+
+        .cookie-popup.hidden {
+            display: none;
+        }
+
+        .cookie-popup h3 {
+            margin-bottom: 0.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.3rem;
+        }
+
+        .cookie-popup p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .cookie-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .cookie-btn.accept {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .cookie-btn.accept:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cookie-btn.decline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .cookie-btn.decline:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* ===================== HERO SECTION ===================== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 6rem 2rem 2rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            animation: fadeIn 1s ease;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideInLeft 1s ease;
+        }
+
+        .hero-text h2 {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            animation: slideInLeft 1s ease 0.2s both;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            animation: slideInLeft 1s ease 0.4s both;
+        }
+
+        .hero-text button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: fit-content;
+            animation: slideInLeft 1s ease 0.6s both;
+        }
+
+        .hero-text button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 80%;
+            max-width: 400px;
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===================== CHATBOT SECTION ===================== */
+        .chat-section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: var(--chat-bg);
+        }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-primary);
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            animation: slideInUp 1s ease;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-status {
+            font-size: 0.9rem;
+            padding: 0.2rem 0.5rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .bot-message {
+            justify-content: flex-start;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            animation: popIn 0.3s ease;
+            word-wrap: break-word;
+        }
+
+        .bot-message .message-content {
+            background-color: var(--message-bot);
+            color: var(--text-primary);
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message .message-content {
+            background-color: var(--message-user);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            display: flex;
+            gap: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            resize: none;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+        }
+
+        .send-button {
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .send-button:hover {
+            transform: translateX(2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 0.3rem;
+            padding: 0.5rem;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background-color: var(--text-secondary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* ===================== ABOUT SECTION ===================== */
+        .about {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background-color: var(--bg-primary);
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 80%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===================== EXPERIENCE SECTION ===================== */
+        .experience {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: var(--bg-secondary);
+        }
+
+        .experience h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .experience-item {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            animation: slideInLeft 0.5s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===================== SERVICES SECTION ===================== */
+        .service {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: var(--bg-primary);
+        }
+
+        .service h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===================== PROJECTS SECTION ===================== */
+        .project {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: var(--bg-secondary);
+        }
+
+        .project h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            animation: slideInUp 0.5s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===================== BLOG SECTION ===================== */
+        .blog {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: var(--bg-primary);
+        }
+
+        .blog h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-card a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .blog-card a:hover {
+            color: var(--accent-secondary);
+            padding-left: 5px;
+        }
+
+        /* ===================== CONTACT SECTION ===================== */
+        .contact {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: var(--bg-secondary);
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact input,
+        .contact textarea {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .contact input:focus,
+        .contact textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+        }
+
+        .contact button {
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .contact button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-info {
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            animation: slideInRight 0.5s ease;
+        }
+
+        .contact-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        /* ===================== FOOTER ===================== */
+        .footer {
+            padding: 4rem 2rem 1rem;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-about h3,
+        .footer-links h4,
+        .footer-connect h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            padding: 0.5rem 1rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        /* ===================== ANIMATIONS ===================== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes typing {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===================== PDF CONTAINER ===================== */
+        #pdf-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* ===================== RESPONSIVE DESIGN ===================== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+
+            .logo {
+                margin-bottom: 0.5rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .menu-container {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                margin: 0.5rem 0;
+                gap: 0.5rem;
+            }
+
+            .menu.active {
+                display: flex;
+                animation: slideDown 0.5s ease;
+            }
+
+            .menu a {
+                display: block;
+                padding: 0.8rem;
+                background: var(--bg-primary);
+                border-radius: 5px;
+                box-shadow: var(--shadow-sm);
+            }
+
+            .nav-block-btn {
+                width: 100%;
+                justify-content: center;
+                margin: 0.5rem 0;
+            }
+
+            .controls {
+                width: 100%;
+                justify-content: center;
+                margin-top: 0.5rem;
+            }
+
+            .hero,
+            .about,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .chat-container {
+                margin: 0 1rem;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links {
+                align-items: center;
+            }
+
+            .download-template-btn {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .cookie-popup {
+                bottom: 1rem;
+                left: 1rem;
+                right: 1rem;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .service-grid,
+            .project-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-input-container {
+                flex-direction: column;
+            }
+
+            .send-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-links a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .download-template-btn {
+                bottom: 0.5rem;
+                right: 0.5rem;
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .cookie-popup {
+                padding: 1rem;
+            }
+
+            .cookie-buttons {
+                flex-direction: column;
+            }
+
+            .cookie-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
 <body>
+    <!-- ================= NAVBAR ================= -->
     <header>
-        <div class="conteiner">
-            <nav class="navbar">
-                <div class="menu">
-                    <div class="logo">
-                        <span><marquee behavior="right" direction="right">
-                            EB website 2025</marquee></span>
-                    </div>
-                    <a href="#home">home</a>
-                    <a href="#about">about</a>
-                    <a href="#service">service</a>
-                    <a href="#project">project</a>
-                    <a href="#contact">contact us</a>
+        <nav class="navbar">
+            <div class="logo">
+                <strong>Evariste 🍁 Portfolio</strong>
+            </div>
+            
+            <div class="menu-container">
+                <!-- Block-style navigation button -->
+                <button class="nav-block-btn" id="navToggleBtn">
+                    <span>☰</span>
+                    Menu
+                </button>
+                
+                <div class="menu" id="menu">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#service">Services</a>
+                    <a href="#project">Projects</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#chatbot">Chat</a>
+                    <a href="#contact">Contact</a>
                 </div>
-                <div class="search-box">
-                    <form action="#contact" method="get" target="_parent">
-                    <input type="text" name="search-box" placeholder="search...">
-                    <button type="search">search</button>
-                    </form>
-                </div>
-            </nav>
+                
+                <!-- Controls will be added here via JS -->
+            </div>
+        </nav>
     </header>
-    <script type="text/javascript">
-        alert('do you wanna carry on to our website?');
-    </script>
-    <div class="hero">
-        <div class="herop">
-            <p>
-                It is a long established fact that a reader will be distracted by the readable content of a page when
-                looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution
-                of
-                letters, as opposed to using 'Content here, content here', making it look like readable English. Many
-                desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a
-                search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have
-                evolved
-                over the years, sometimes by accident, sometimes on purpose injected humour and the like
-            </p>
-            <a href="https://evariste123.github.io/learning-day5/">
-            <button type="button">Get my github work</button>
-            </a>
-        </div>
-        <div>
-            <img class="image" src="./image/IMG_20250808_132102_110~3.jpg" alt="profile">
+
+    <!-- ================= DOWNLOAD TEMPLATE BUTTON ================= -->
+    <button class="download-template-btn no-print" id="downloadTemplateBtn">
+        <span>📥</span>
+        Download as PDF
+    </button>
+
+    <!-- ================= COOKIE CONSENT POPUP ================= -->
+    <div class="cookie-popup no-print" id="cookiePopup">
+        <h3>🍪 Cookie Consent</h3>
+        <p>We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking "Accept", you consent to our use of cookies.</p>
+        <div class="cookie-buttons">
+            <button class="cookie-btn decline" id="declineCookies">Decline</button>
+            <button class="cookie-btn accept" id="acceptCookies">Accept</button>
         </div>
     </div>
-    <div class="about" id="about">
-        <div class="aboutimage">
-            <img class="image1" src="./image/IMG_20250808_132102_110~3.jpg" alt="profile">
 
-            <div class="abouttext">
-                <p>
-                   
-Shoppers who get a rush from saving money and discovering new products are happy people.
-And our goal at Save has always been to help you spend life happy.
-<p>
-      To that end, we deliver deals to over 66 million households and families. 
-                We're talking local, regional, and national offers from over 18,000 brands and 
-                businesses across grocery, drugstore, restaurant, retail, consumer product goods, 
-                home improvement and many other categories. Depending on where you live,
-                 these great deals may arrive in your mailbox or tucked inside your newspaper, 
-                 or even delivered to your driveway or porch via a weatherproof bag.
+    <!-- ================= PDF CONTAINER ================= -->
+    <div id="pdf-container">
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <h1 class="hero-title">Hi, I'm Evariste Bapfekurera...</h1>
+                <h2 class="hero-subtitle">Full-Stack Developer & Designer 👇</h2>
+                <p class="hero-description">
+                    Building high-performance web applications with Python, Java, and modern JavaScript.
+                    Passionate about turning complex problems into elegant digital solutions.
+                    I provide complete web development packages from design to deployment.
+                </p>
+                <button type="button" class="no-print" id="viewProjects">View GitHub Projects</button>
+            </div>
 
-Look for us to keep the savings coming. Enjoy!
-</p>
+            <div class="hero-image">
+                <img src="./image/eva1.png" width='400' height='400' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23007bff'/%3E%3Ctext x='50' y='55' font-size='40' text-anchor='middle' fill='white' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E" alt="Evariste Profile Image">
+            </div>
+        </section>
+
+        <!-- ================= CHATBOT SECTION ================= -->
+        <section id="chatbot" class="chat-section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2 class="chat-title">AI Chat Assistant</h2>
+                    <span class="chat-status">Online</span>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content bot-greeting">
+                            Hello! How can I help you today?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container no-print">
+                    <textarea 
+                        id="userInput" 
+                        class="chat-input" 
+                        placeholder="Type your message..."
+                        rows="1"
+                    ></textarea>
+                    <button id="sendMessage" class="send-button">
+                        <span class="send-text">Send</span>
+                        <svg class="send-icon" width="20" height="20" viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="white"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section class="about" id="about">
+            <div class="about-image">
+                <img src="./image/eva1.png" width='400' height='400' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23667eea'/%3E%3Ctext x='50' y='55' font-size='30' text-anchor='middle' fill='white' font-family='Arial'%3EEvariste%3C/text%3E%3C/svg%3E" alt="About Evariste">
+            </div>
+
+            <div class="about-text">
+                <h3 class="about-title">About Me 📙</h3>
+                <p class="about-description">
+                    I am a versatile developer with expertise in Python, C#, HTML, Node.js,
+                    React.js, C++, and Java. Based in Kigali, I focus on user-centric designs
+                    and robust backend architectures.
+                </p>
+                <p class="about-description2">
+                    My goal is to bridge the gap between technology and intuitive user experiences,
+                    ensuring every project is functional and visually compelling.
                 </p>
             </div>
-        </div>
+        </section>
+
+        <!-- ================= EXPERIENCE SECTION ================= -->
+        <section id="experience" class="experience">
+            <h2 class="exp-title">Work Experience 💼</h2>
+
+            <div class="experience-item">
+                <h4>Senior Full-Stack Developer</h4>
+                <p><em>Tech Solutions Kigali | 2023 - Present</em></p>
+                <p>Leading web architecture development and mentoring junior developers in Python and React best practices.</p>
+            </div>
+
+            <div class="experience-item">
+                <h4>Software Developer</h4>
+                <p><em>Global Systems Ltd | 2021 - 2023</em></p>
+                <p>Maintained enterprise applications using Java and C#, focusing on database optimization and system security.</p>
+            </div>
+        </section>
+
+        <!-- ================= SERVICES SECTION ================= -->
+        <section class="service" id="service">
+            <h2 class="service-title">My Specialized Services</h2>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Web Development</h3>
+                    <p>Custom responsive websites built with modern frameworks for speed and SEO.</p>
+                    <p>Using Node.js and React.js to build powerful web systems.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Software Engineering</h3>
+                    <p>Robust application development using Java and Python for scalable solutions.</p>
+                    <p>Full system analysis and professional IT solutions.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Graphic Design</h3>
+                    <p>Visual storytelling and branding that communicates your message clearly.</p>
+                    <p>Professional design services and certified training programs available.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROJECTS SECTION ================= -->
+        <section id="project" class="project">
+            <h2 class="project-title">Featured Work 🏢</h2>
+
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Educational Web Platform</h3>
+                    <p>An interactive platform to teach HTML, CSS, and JavaScript with modern UI standards.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Computer Graphics Suite</h3>
+                    <p>Advanced visual representations from static imagery to dynamic animations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= BLOG SECTION ================= -->
+        <section id="blog" class="blog">
+            <h2 class="blog-title">Latest From Blog 👨‍🔬</h2>
+
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <h4>Mastering Python in 2025</h4>
+                    <p>Discover the top libraries and frameworks you need for backend development.</p>
+                    <a href="#" class="no-print">Read More →</a>
+                </div>
+
+                <div class="blog-card">
+                    <h4>Why UI/UX Matters</h4>
+                    <p>How user-centric design can double your website's engagement rates.</p>
+                    <a href="#" class="no-print">Read More →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <section class="contact" id="contact">
+            <h2 class="contact-title">Let's Connect</h2>
+
+            <div class="contact-grid">
+                <form id="contactForm" class="no-print">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea rows="5" placeholder="Your Message here..." required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+
+                <div class="contact-info">
+                    <h4>Contact Details</h4>
+                    <p>📞 +250 785786547</p>
+                    <p>📧 bapfekureraevariste@gmail.com</p>
+                    <p>📍 Kigali-Mahama, Rwanda</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="footer">
+            <hr>
+
+            <div class="footer-container">
+                <div class="footer-about">
+                    <h3>Evariste</h3>
+                    <p>Building modern digital solutions for the global web from Kigali, Rwanda.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <a href="#home">Home</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#project">Projects</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#about">About</a>
+                    <a href="#service">Services</a>
+                    <a href="#chatbot">Chat</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-connect">
+                    <h4>Connect</h4>
+                    <p>Available for collaborations and freelance projects.</p>
+                    <a href="#contact" class="hire-btn no-print">Hire Me 👨‍💻</a>
+                </div>
+            </div>
+
+            <div class="social-links no-print">
+                <a href="https://www.youtube.com/@evaristebapfekurera5995">YouTube</a>
+                <a href="https://www.facebook.com/evariste.arrogent.ever">Facebook</a>
+                <a href="https://www.linkedin.com/in/evariste-bapfekurera-a3700b2b0/">LinkedIn</a>
+                <a href="https://x.com/EBapfekure3">Twitter</a>
+                <a href="https://www.instagram.com/evariste_truly_ever/">Instagram</a>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Evariste. All Rights Reserved.</p>
+            </div>
+        </footer>
     </div>
-    <br>
-    <div class="service" id="service">
-        <p>welcome to my website</p>
-        <div class="servicecard">
-            <div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            /* ===================== ADD CONTROLS TO NAVBAR ===================== */
+            const navbar = document.querySelector(".navbar .menu-container");
+
+            const controlDiv = document.createElement("div");
+            controlDiv.className = "controls";
+
+            controlDiv.innerHTML = `
+                <select id="languageSwitcher">
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="fr">🇫🇷 FR</option>
+                    <option value="es">🇪🇸 ES</option>
+                    <option value="de">🇩🇪 DE</option>
+                    <option value="rw">🇷🇼 RW</option>
+                </select>
+                <button id="themeToggle">🌙</button>
+            `;
+
+            navbar.appendChild(controlDiv);
+
+            /* ===================== BLOCK-STYLE NAVIGATION TOGGLE ===================== */
+            const navToggleBtn = document.getElementById("navToggleBtn");
+            const menu = document.getElementById("menu");
+
+            if (navToggleBtn) {
+                navToggleBtn.addEventListener("click", () => {
+                    menu.classList.toggle("active");
+                    
+                    // Update button icon
+                    if (menu.classList.contains("active")) {
+                        navToggleBtn.innerHTML = '<span>✕</span> Close';
+                    } else {
+                        navToggleBtn.innerHTML = '<span>☰</span> Menu';
+                    }
+                });
+            }
+
+            // Close menu when clicking on a link
+            document.querySelectorAll(".menu a").forEach(link => {
+                link.addEventListener("click", () => {
+                    menu.classList.remove("active");
+                    navToggleBtn.innerHTML = '<span>☰</span> Menu';
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener("click", (e) => {
+                if (navToggleBtn && menu && !navToggleBtn.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove("active");
+                    navToggleBtn.innerHTML = '<span>☰</span> Menu';
+                }
+            });
+
+            /* ===================== THEME SYSTEM ===================== */
+            const themeBtn = document.getElementById("themeToggle");
+
+            function loadTheme() {
+                const savedTheme = localStorage.getItem("theme");
+                if (savedTheme === "dark") {
+                    document.body.classList.add("dark");
+                    themeBtn.textContent = "☀️";
+                }
+            }
+
+            themeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("dark");
+
+                if (document.body.classList.contains("dark")) {
+                    localStorage.setItem("theme", "dark");
+                    themeBtn.textContent = "☀️";
+                } else {
+                    localStorage.setItem("theme", "light");
+                    themeBtn.textContent = "🌙";
+                }
+            });
+
+            loadTheme();
+
+            /* ===================== LANGUAGE SYSTEM ===================== */
+            const translations = {
+                en: {
+                    heroTitle: "Hi, I'm Evariste Bapfekurera...",
+                    heroSub: "Full-Stack Developer & Designer 👇",
+                    heroDesc: "Building high-performance web applications with Python, Java, and modern JavaScript. Passionate about turning complex problems into elegant digital solutions. I provide complete web development packages from design to deployment.",
+                    aboutTitle: "About Me 📙",
+                    aboutDesc: "I am a versatile developer with expertise in Python, C#, HTML, Node.js, React.js, C++, and Java. Based in Kigali, I focus on user-centric designs and robust backend architectures.",
+                    aboutDesc2: "My goal is to bridge the gap between technology and intuitive user experiences, ensuring every project is functional and visually compelling.",
+                    expTitle: "Work Experience 💼",
+                    serviceTitle: "My Specialized Services",
+                    projectTitle: "Featured Work 🏢",
+                    blogTitle: "Latest From Blog 👨‍🔬",
+                    contactTitle: "Let's Connect",
+                    chatTitle: "AI Chat Assistant",
+                    chatStatus: "Online",
+                    chatPlaceholder: "Type your message...",
+                    sendText: "Send",
+                    botGreeting: "Hello! How can I help you today?",
+                    contactDetails: "Contact Details",
+                    hireBtn: "Hire Me 👨‍💻",
+                    copyright: "© 2025 Evariste. All Rights Reserved.",
+                    viewProjects: "View GitHub Projects",
+                    readMore: "Read More →",
+                    sendMessage: "Send Message",
+                    fullName: "Full Name",
+                    emailAddress: "Email Address",
+                    yourMessage: "Your Message here...",
+                    cookieTitle: "🍪 Cookie Consent",
+                    cookieText: "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking \"Accept\", you consent to our use of cookies.",
+                    acceptBtn: "Accept",
+                    declineBtn: "Decline",
+                    downloadBtn: "Download as PDF",
+                    navMenu: "Menu",
+                    navClose: "Close"
+                },
+                fr: {
+                    heroTitle: "Salut, je suis Evariste Bapfekurera...",
+                    heroSub: "Développeur Full-Stack & Designer 👇",
+                    heroDesc: "Création d'applications web haute performance avec Python, Java et JavaScript moderne. Passionné par la transformation de problèmes complexes en solutions numériques élégantes. Je fournis des packages de développement web complets de la conception au déploiement.",
+                    aboutTitle: "À propos de moi 📙",
+                    aboutDesc: "Je suis un développeur polyvalent avec une expertise en Python, C#, HTML, Node.js, React.js, C++ et Java. Basé à Kigali, je me concentre sur les conceptions centrées sur l'utilisateur et les architectures backend robustes.",
+                    aboutDesc2: "Mon objectif est de combler le fossé entre la technologie et les expériences utilisateur intuitives, en veillant à ce que chaque projet soit fonctionnel et visuellement convaincant.",
+                    expTitle: "Expérience professionnelle 💼",
+                    serviceTitle: "Mes services spécialisés",
+                    projectTitle: "Travaux vedettes 🏢",
+                    blogTitle: "Dernières nouvelles du blog 👨‍🔬",
+                    contactTitle: "Restons en contact",
+                    chatTitle: "Assistant IA",
+                    chatStatus: "En ligne",
+                    chatPlaceholder: "Tapez votre message...",
+                    sendText: "Envoyer",
+                    botGreeting: "Bonjour! Comment puis-je vous aider aujourd'hui?",
+                    contactDetails: "Coordonnées",
+                    hireBtn: "Embauchez-moi 👨‍💻",
+                    copyright: "© 2025 Evariste. Tous droits réservés.",
+                    viewProjects: "Voir les projets GitHub",
+                    readMore: "Lire la suite →",
+                    sendMessage: "Envoyer le message",
+                    fullName: "Nom complet",
+                    emailAddress: "Adresse e-mail",
+                    yourMessage: "Votre message ici...",
+                    cookieTitle: "🍪 Consentement aux cookies",
+                    cookieText: "Nous utilisons des cookies pour améliorer votre expérience de navigation, fournir un contenu personnalisé et analyser notre trafic. En cliquant sur \"Accepter\", vous consentez à notre utilisation des cookies.",
+                    acceptBtn: "Accepter",
+                    declineBtn: "Refuser",
+                    downloadBtn: "Télécharger en PDF",
+                    navMenu: "Menu",
+                    navClose: "Fermer"
+                },
+                es: {
+                    heroTitle: "Hola, soy Evariste Bapfekurera...",
+                    heroSub: "Desarrollador Full-Stack y Diseñador 👇",
+                    heroDesc: "Construyendo aplicaciones web de alto rendimiento con Python, Java y JavaScript moderno. Apasionado por convertir problemas complejos en soluciones digitales elegantes. Proporciono paquetes completos de desarrollo web desde el diseño hasta la implementación.",
+                    aboutTitle: "Sobre mí 📙",
+                    aboutDesc: "Soy un desarrollador versátil con experiencia en Python, C#, HTML, Node.js, React.js, C++ y Java. Con sede en Kigali, me enfoco en diseños centrados en el usuario y arquitecturas backend robustas.",
+                    aboutDesc2: "Mi objetivo es cerrar la brecha entre la tecnología y las experiencias de usuario intuitivas, asegurando que cada proyecto sea funcional y visualmente atractivo.",
+                    expTitle: "Experiencia laboral 💼",
+                    serviceTitle: "Mis servicios especializados",
+                    projectTitle: "Trabajo destacado 🏢",
+                    blogTitle: "Últimas del blog 👨‍🔬",
+                    contactTitle: "Conectemos",
+                    chatTitle: "Asistente IA",
+                    chatStatus: "En línea",
+                    chatPlaceholder: "Escribe tu mensaje...",
+                    sendText: "Enviar",
+                    botGreeting: "¡Hola! ¿Cómo puedo ayudarte hoy?",
+                    contactDetails: "Detalles de contacto",
+                    hireBtn: "Contrátame 👨‍💻",
+                    copyright: "© 2025 Evariste. Todos los derechos reservados.",
+                    viewProjects: "Ver proyectos de GitHub",
+                    readMore: "Leer más →",
+                    sendMessage: "Enviar mensaje",
+                    fullName: "Nombre completo",
+                    emailAddress: "Dirección de correo electrónico",
+                    yourMessage: "Tu mensaje aquí...",
+                    cookieTitle: "🍪 Consentimiento de cookies",
+                    cookieText: "Utilizamos cookies para mejorar su experiencia de navegación, ofrecer contenido personalizado y analizar nuestro tráfico. Al hacer clic en \"Aceptar\", usted acepta nuestro uso de cookies.",
+                    acceptBtn: "Aceptar",
+                    declineBtn: "Rechazar",
+                    downloadBtn: "Descargar como PDF",
+                    navMenu: "Menú",
+                    navClose: "Cerrar"
+                },
+                de: {
+                    heroTitle: "Hallo, ich bin Evariste Bapfekurera...",
+                    heroSub: "Full-Stack Entwickler & Designer 👇",
+                    heroDesc: "Entwicklung leistungsstarker Webanwendungen mit Python, Java und modernem JavaScript. Leidenschaftlich daran interessiert, komplexe Probleme in elegante digitale Lösungen zu verwandeln. Ich biete komplette Webentwicklungspakete vom Design bis zur Bereitstellung.",
+                    aboutTitle: "Über mich 📙",
+                    aboutDesc: "Ich bin ein vielseitiger Entwickler mit Erfahrung in Python, C#, HTML, Node.js, React.js, C++ und Java. Mit Sitz in Kigali konzentriere ich mich auf benutzerzentrierte Designs und robuste Backend-Architekturen.",
+                    aboutDesc2: "Mein Ziel ist es, die Lücke zwischen Technologie und intuitiven Benutzererfahrungen zu schließen und sicherzustellen, dass jedes Projekt funktional und visuell überzeugend ist.",
+                    expTitle: "Berufserfahrung 💼",
+                    serviceTitle: "Meine spezialisierten Dienstleistungen",
+                    projectTitle: "Ausgezeichnete Arbeit 🏢",
+                    blogTitle: "Neueste aus dem Blog 👨‍🔬",
+                    contactTitle: "Lass uns verbinden",
+                    chatTitle: "KI-Assistent",
+                    chatStatus: "Online",
+                    chatPlaceholder: "Schreib deine Nachricht...",
+                    sendText: "Senden",
+                    botGreeting: "Hallo! Wie kann ich Ihnen heute helfen?",
+                    contactDetails: "Kontaktdetails",
+                    hireBtn: "Stellen Sie mich ein 👨‍💻",
+                    copyright: "© 2025 Evariste. Alle Rechte vorbehalten.",
+                    viewProjects: "GitHub-Projekte ansehen",
+                    readMore: "Weiterlesen →",
+                    sendMessage: "Nachricht senden",
+                    fullName: "Vollständiger Name",
+                    emailAddress: "E-Mail-Adresse",
+                    yourMessage: "Ihre Nachricht hier...",
+                    cookieTitle: "🍪 Cookie-Zustimmung",
+                    cookieText: "Wir verwenden Cookies, um Ihr Surferlebnis zu verbessern, personalisierte Inhalte bereitzustellen und unseren Traffic zu analysieren. Wenn Sie auf \"Akzeptieren\" klicken, stimmen Sie der Verwendung von Cookies zu.",
+                    acceptBtn: "Akzeptieren",
+                    declineBtn: "Ablehnen",
+                    downloadBtn: "Als PDF herunterladen",
+                    navMenu: "Menü",
+                    navClose: "Schließen"
+                },
+                rw: {
+                    heroTitle: "Muraho, ndi Evariste Bapfekurera...",
+                    heroSub: "Umuhanga mu Ikoranabuhanga 👇",
+                    heroDesc: "Kubaka porogaramu za web zikora neza ukoresheje Python, Java, na JavaScript igezweho. Nkunda gukemura ibibazo bigoye mugukoresha ikoranabuhanga. Ntanga serivisi zuzuye zo guteza imbere urubuga kuva mugushushanya kugeza mugutangiza.",
+                    aboutTitle: "Ibiwanjye 📙",
+                    aboutDesc: "Ndi umuhanga mu by'ikoranabuhanga mu Python, C#, HTML, Node.js, React.js, C++, na Java. Ntuye Kigali, nibanze ku bikorwa by'ibanze ku bakoresha hamwe na backend ikomeye.",
+                    aboutDesc2: "Intego yanjye ni uguhuza ikoranabuhanga n'ubunararibonye bw'abakoresha, kugirango buri mushinga ukore neza kandi ugare neza.",
+                    expTitle: "Uburambe mu kazi 💼",
+                    serviceTitle: "Serivisi zihariye",
+                    projectTitle: "Ibyagezweho 🏢",
+                    blogTitle: "Ibishya mu blog 👨‍🔬",
+                    contactTitle: "Tuganire",
+                    chatTitle: "Umufasha wa AI",
+                    chatStatus: "Ku murongo",
+                    chatPlaceholder: "Andika ubutumwa bwawe...",
+                    sendText: "Ohereza",
+                    botGreeting: "Muraho! Nakufasha iki uyu munsi?",
+                    contactDetails: "Aho duhura",
+                    hireBtn: "Ndakore akazi 👨‍💻",
+                    copyright: "© 2025 Evariste. Uburenganzira bwose bwakusanyirijwe.",
+                    viewProjects: "Reba imishinga ya GitHub",
+                    readMore: "Soma byinshi →",
+                    sendMessage: "Ohereza ubutumwa",
+                    fullName: "Amazina yose",
+                    emailAddress: "Aderesi ya imeri",
+                    yourMessage: "Ubutumwa bwawe hano...",
+                    cookieTitle: "🍪 Kwemera Inyanjé",
+                    cookieText: "Dukoresha inyanjé kugirango twongere ubunararibonye bwawe, dutange ibirimo byihariye, kandi dusuzume abakoresha bacu. Ukanda \"Kwemera\", wemera gukoresha inyanjé.",
+                    acceptBtn: "Kwemera",
+                    declineBtn: "Kwanga",
+                    downloadBtn: "Kuroba nka PDF",
+                    navMenu: "Ibikubiyemo",
+                    navClose: "Funga"
+                }
+            };
+
+            const langSwitcher = document.getElementById("languageSwitcher");
+
+            function setLanguage(lang) {
+                const t = translations[lang];
                 
-                 <div class="service-container">
-    <div class="service-box">
-      <h3>Web Development</h3>
-      <p>We build responsive and powerful websites.</p>
-    </div>
-    <div class="service-box">
-      <h3>Graphic Design</h3>
-      <p>Creative and professional design solutions.</p>
-    </div>
-    <div class="service-box">
-      <h3>SEO Optimization</h3>
-      <p>Improve your site visibility on search engines.</p>
-    </div>
-</div>
-    </div>
-    <br><br>
-  <section class="project1" id="projects">
-    <h2>My Projects:</h2>
-    <div class="project-card">
-      <h2>Project One</h2>
-      <p>
-this is my website that describe how you can learn HTML,CSS and JS
-in simply words I am website design in all programming language like 
-python,c#,c++,java,and also microsoft visual basic 6.0 I am good at in this 
-programming language
-      </p>
-    </div>
-    <div class="project-card">
-      <h3>Project Two</h3>
-      <p>in this project two I can say how learn computer graphic and learn all computer graphic design. 
-        here there are some tools of computer graphic design or we can explain one by one
-        Computer graphics encompasses a wide range of visual representations created using computers.
-         Examples include photographs, drawings, diagrams, maps, charts, and graphs, which can be static or dynamic (like animations).
-          They are used in various applications, from everyday items like smartphone icons and website images to complex ap
-      </p>
-    </div>
-  </section>
-    <br><br>
-    <section class="conta" id="contact">
-        <form>
-               <div class="a">contact me:</div>
-            <div class="eva">
-                <img src="./image/e.jpeg" alt="image">
-            </div>
-            <div class="b">
-                <input type="text" name="full name" id="full name" placeholder="enter your full name" required>
-            </div>
-            <div class="c">
-                <input type="email" name="email" id="email" placeholder="enter your valid email" required>
-            </div>
-            <div class="d">
-                <input type="password" name="password" id="password" placeholder="enter your password" required>
-            </div>
-            <div class="e">
-                <textarea name="message" id="message" placeholder="type her your message"></textarea>
-            </div>
-            <div class="f">
-                <button type="submit">send</button>
-            </div>
-            <div class="g">
-                <button type="reset">reset</button>
-            </div>
-            <div class="card">contact details</div>
-            <div class="card1">contact:+250 785786547</div>
-            <div class="card2">email:bapfekureraevariste@gmail.com</div>
-            <div class="card3">location:Kigali-Mahama refugee cacmp</div>
-        </form>
-    </section>
-<footer>
-    <p>
-        &copy; copied by EB website on 2025
-    </p>
-    <b>
-       <p> accept our privacy and policies to touch in our
-        website members</p>
-        <div class="card4">
-    </b> <a href="./index.html">
-        <button type="up">back to home package</button></a>
-        </div>
-</footer>
+                // Hero section
+                document.querySelector(".hero-title").textContent = t.heroTitle;
+                document.querySelector(".hero-subtitle").textContent = t.heroSub;
+                document.querySelector(".hero-description").textContent = t.heroDesc;
+                document.querySelector("#viewProjects").textContent = t.viewProjects;
+                
+                // About section
+                document.querySelector(".about-title").textContent = t.aboutTitle;
+                document.querySelector(".about-description").textContent = t.aboutDesc;
+                document.querySelector(".about-description2").textContent = t.aboutDesc2;
+                
+                // Experience section
+                document.querySelector(".exp-title").textContent = t.expTitle;
+                
+                // Services section
+                document.querySelector(".service-title").textContent = t.serviceTitle;
+                
+                // Projects section
+                document.querySelector(".project-title").textContent = t.projectTitle;
+                
+                // Blog section
+                document.querySelector(".blog-title").textContent = t.blogTitle;
+                document.querySelectorAll(".blog-card a").forEach(link => {
+                    link.textContent = t.readMore;
+                });
+                
+                // Contact section
+                document.querySelector(".contact-title").textContent = t.contactTitle;
+                document.querySelector(".contact-info h4").textContent = t.contactDetails;
+                
+                // Chat section
+                document.querySelector(".chat-title").textContent = t.chatTitle;
+                document.querySelector(".chat-status").textContent = t.chatStatus;
+                document.querySelector(".chat-input").placeholder = t.chatPlaceholder;
+                document.querySelector(".send-text").textContent = t.sendText;
+                
+                const botGreeting = document.querySelector(".bot-greeting");
+                if (botGreeting && botGreeting.textContent.includes("Hello")) {
+                    botGreeting.textContent = t.botGreeting;
+                }
+                
+                // Form placeholders
+                const form = document.querySelector("#contactForm");
+                if (form) {
+                    const inputs = form.querySelectorAll("input, textarea");
+                    if (inputs[0]) inputs[0].placeholder = t.fullName;
+                    if (inputs[1]) inputs[1].placeholder = t.emailAddress;
+                    if (inputs[2]) inputs[2].placeholder = t.yourMessage;
+                    form.querySelector("button").textContent = t.sendMessage;
+                }
+                
+                // Footer
+                document.querySelector(".hire-btn").textContent = t.hireBtn;
+                document.querySelector(".copyright p").textContent = t.copyright;
+                
+                // Cookie popup
+                const cookieTitle = document.querySelector(".cookie-popup h3");
+                const cookieText = document.querySelector(".cookie-popup p");
+                const acceptBtn = document.querySelector("#acceptCookies");
+                const declineBtn = document.querySelector("#declineCookies");
+                const downloadBtn = document.querySelector("#downloadTemplateBtn");
+                const navToggleBtn = document.getElementById("navToggleBtn");
+                
+                if (cookieTitle) cookieTitle.textContent = t.cookieTitle;
+                if (cookieText) cookieText.textContent = t.cookieText;
+                if (acceptBtn) acceptBtn.textContent = t.acceptBtn;
+                if (declineBtn) declineBtn.textContent = t.declineBtn;
+                if (downloadBtn) downloadBtn.innerHTML = "📥 " + t.downloadBtn;
+                
+                // Update nav button based on menu state
+                if (navToggleBtn) {
+                    if (menu && menu.classList.contains("active")) {
+                        navToggleBtn.innerHTML = `<span>✕</span> ${t.navClose}`;
+                    } else {
+                        navToggleBtn.innerHTML = `<span>☰</span> ${t.navMenu}`;
+                    }
+                }
+                
+                localStorage.setItem("language", lang);
+            }
+
+            langSwitcher.addEventListener("change", (e) => {
+                setLanguage(e.target.value);
+            });
+
+            function loadLanguage() {
+                const savedLang = localStorage.getItem("language") || "en";
+                langSwitcher.value = savedLang;
+                setLanguage(savedLang);
+            }
+
+            loadLanguage();
+
+            /* ===================== COOKIE CONSENT SYSTEM ===================== */
+            const cookiePopup = document.getElementById("cookiePopup");
+            const acceptBtn = document.getElementById("acceptCookies");
+            const declineBtn = document.getElementById("declineCookies");
+
+            // Check if user has already made a choice
+            const cookieConsent = localStorage.getItem("cookieConsent");
+
+            if (!cookieConsent) {
+                // Show popup after 2 seconds
+                setTimeout(() => {
+                    cookiePopup.classList.remove("hidden");
+                }, 2000);
+            } else {
+                cookiePopup.classList.add("hidden");
+            }
+
+            acceptBtn.addEventListener("click", () => {
+                localStorage.setItem("cookieConsent", "accepted");
+                cookiePopup.classList.add("hidden");
+                console.log("Cookies accepted");
+            });
+
+            declineBtn.addEventListener("click", () => {
+                localStorage.setItem("cookieConsent", "declined");
+                cookiePopup.classList.add("hidden");
+                console.log("Cookies declined");
+            });
+
+            /* ===================== PDF DOWNLOAD SYSTEM ===================== */
+            const downloadBtn = document.getElementById("downloadTemplateBtn");
+            const pdfContainer = document.getElementById("pdf-container");
+
+            downloadBtn.addEventListener("click", () => {
+                // Show loading state
+                const originalText = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = "📄 Generating PDF...";
+                downloadBtn.disabled = true;
+
+                // Configure PDF options
+                const opt = {
+                    margin:        [0.5, 0.5, 0.5, 0.5],
+                    filename:     'evariste-portfolio.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, letterRendering: true, useCORS: true, logging: true },
+                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+
+                // Generate PDF from the container
+                html2pdf().set(opt).from(pdfContainer).save().then(() => {
+                    // Restore button state
+                    downloadBtn.innerHTML = originalText;
+                    downloadBtn.disabled = false;
+                    
+                    // Show success message
+                    alert("Portfolio downloaded as PDF successfully! 🎉\nThe PDF is a clean, paper-like template without any code.");
+                }).catch(error => {
+                    console.error("PDF generation error:", error);
+                    downloadBtn.innerHTML = originalText;
+                    downloadBtn.disabled = false;
+                    alert("Error generating PDF. Please try again.");
+                });
+            });
+
+            /* ===================== CHATBOT SYSTEM ===================== */
+            class Chatbot {
+                constructor() {
+                    this.chatMessages = document.getElementById("chatMessages");
+                    this.userInput = document.getElementById("userInput");
+                    this.sendButton = document.getElementById("sendMessage");
+                    this.isTyping = false;
+                    this.messageHistory = [];
+                    
+                    this.init();
+                }
+                
+                init() {
+                    if (this.sendButton) {
+                        this.sendButton.addEventListener("click", () => this.sendMessage());
+                    }
+                    
+                    if (this.userInput) {
+                        this.userInput.addEventListener("keypress", (e) => {
+                            if (e.key === "Enter" && !e.shiftKey) {
+                                e.preventDefault();
+                                this.sendMessage();
+                            }
+                        });
+                        
+                        this.userInput.addEventListener("input", () => {
+                            this.userInput.style.height = "auto";
+                            this.userInput.style.height = this.userInput.scrollHeight + "px";
+                        });
+                    }
+                }
+                
+                sendMessage() {
+                    const message = this.userInput.value.trim();
+                    if (!message || this.isTyping) return;
+                    
+                    this.addMessage(message, "user");
+                    this.userInput.value = "";
+                    this.userInput.style.height = "auto";
+                    
+                    this.messageHistory.push({ role: "user", content: message });
+                    
+                    this.showTypingIndicator();
+                    
+                    setTimeout(() => {
+                        this.hideTypingIndicator();
+                        this.generateResponse(message);
+                    }, 1000);
+                }
+                
+                addMessage(content, sender) {
+                    const messageDiv = document.createElement("div");
+                    messageDiv.className = `message ${sender}-message`;
+                    
+                    const contentDiv = document.createElement("div");
+                    contentDiv.className = "message-content";
+                    contentDiv.textContent = content;
+                    
+                    messageDiv.appendChild(contentDiv);
+                    this.chatMessages.appendChild(messageDiv);
+                    
+                    this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+                }
+                
+                showTypingIndicator() {
+                    this.isTyping = true;
+                    
+                    const typingDiv = document.createElement("div");
+                    typingDiv.className = "message bot-message";
+                    typingDiv.id = "typingIndicator";
+                    
+                    const indicator = document.createElement("div");
+                    indicator.className = "typing-indicator";
+                    indicator.innerHTML = "<span></span><span></span><span></span>";
+                    
+                    typingDiv.appendChild(indicator);
+                    this.chatMessages.appendChild(typingDiv);
+                    this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+                }
+                
+                hideTypingIndicator() {
+                    this.isTyping = false;
+                    const typingIndicator = document.getElementById("typingIndicator");
+                    if (typingIndicator) {
+                        typingIndicator.remove();
+                    }
+                }
+                
+                generateResponse(userMessage) {
+                    const responses = {
+                        "hello": "Hi there! How are you doing today?",
+                        "hi": "Hello! Nice to meet you!",
+                        "how are you": "I'm doing great, thanks for asking! How can I help you?",
+                        "what is your name": "I'm your AI assistant! You can call me ChatBot 🤖",
+                        "who are you": "I'm an AI assistant created to help you with questions about Evariste's portfolio!",
+                        "help": "I can help you learn about Evariste's skills, experience, and projects! Just ask me anything.",
+                        "skills": "Evariste is skilled in Python, Java, JavaScript, React, Node.js, C++, and more!",
+                        "experience": "Evariste has experience as a Senior Full-Stack Developer at Tech Solutions Kigali and Software Developer at Global Systems Ltd.",
+                        "projects": "Check out the Featured Work section for some of Evariste's projects!",
+                        "contact": "You can reach Evariste at bapfekureraevariste@gmail.com or call +250 785786547",
+                        "bye": "Goodbye! Feel free to come back if you need more information!",
+                        "thank you": "You're welcome! 😊 Is there anything else I can help with?",
+                        "thanks": "You're welcome! Happy to help!",
+                        "default": "That's interesting! Tell me more about what you'd like to know about Evariste's portfolio."
+                    };
+                    
+                    const lowerMessage = userMessage.toLowerCase();
+                    let botResponse = responses.default;
+                    
+                    for (const [key, value] of Object.entries(responses)) {
+                        if (lowerMessage.includes(key)) {
+                            botResponse = value;
+                            break;
+                        }
+                    }
+                    
+                    this.addMessage(botResponse, "bot");
+                    this.messageHistory.push({ role: "bot", content: botResponse });
+                    
+                    if (this.messageHistory.length > 50) {
+                        this.messageHistory = this.messageHistory.slice(-50);
+                    }
+                }
+                
+                clearHistory() {
+                    this.messageHistory = [];
+                    this.chatMessages.innerHTML = `
+                        <div class="message bot-message">
+                            <div class="message-content bot-greeting">
+                                Hello! How can I help you today?
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            /* ===================== SCROLL ANIMATION ===================== */
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                        
+                        if (entry.target.classList.contains("service-card") || 
+                            entry.target.classList.contains("project-card") ||
+                            entry.target.classList.contains("blog-card")) {
+                            entry.target.style.animation = "popIn 0.5s ease";
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll("section, .service-card, .project-card, .blog-card, .experience-item").forEach(element => {
+                element.classList.add("hidden");
+                observer.observe(element);
+            });
+
+            /* ===================== FORM HANDLING ===================== */
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    alert("Message sent successfully! (Demo)");
+                    contactForm.reset();
+                });
+            }
+
+            /* ===================== VIEW PROJECTS BUTTON ===================== */
+            const viewProjectsBtn = document.getElementById("viewProjects");
+            if (viewProjectsBtn) {
+                viewProjectsBtn.addEventListener("click", () => {
+                    document.getElementById("project").scrollIntoView({ behavior: "smooth" });
+                });
+            }
+
+            /* ===================== SMOOTH SCROLLING ===================== */
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close menu after clicking link
+                        if (menu && navToggleBtn) {
+                            menu.classList.remove("active");
+                            const t = translations[langSwitcher.value];
+                            navToggleBtn.innerHTML = `<span>☰</span> ${t.navMenu}`;
+                        }
+                    }
+                });
+            });
+
+            /* ===================== INITIALIZE CHATBOT ===================== */
+            document.addEventListener("DOMContentLoaded", () => {
+                new Chatbot();
+            });
+
+            /* ===================== RESPONSIVE MENU ===================== */
+            function checkMobileView() {
+                // This function can be used for additional responsive adjustments
+            }
+
+            window.addEventListener("resize", checkMobileView);
+            checkMobileView();
+        })();
+    </script>
 </body>
 </html>
